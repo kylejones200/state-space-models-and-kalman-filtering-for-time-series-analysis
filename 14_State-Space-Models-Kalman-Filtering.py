@@ -18,8 +18,9 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
-import signalplot
 from statsmodels.tsa.statespace.structural import UnobservedComponents
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(
@@ -73,7 +74,6 @@ def plot_decomposition(ts: pd.Series, results, plot: bool = False) -> None:
     logger.info("Plotting Kalman-smoothed trend decomposition...")
     if plot:
         fig, ax = plt.subplots(figsize=(14, 6))
-        signalplot.apply(font_family="serif")
         # Observed series
         ax.plot(ts.index, ts.values, "k-", label="Observed", alpha=0.7, linewidth=1.8)
         # Smoothed level (trend) component
